@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shruthi ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ font-family:Georgia,serif;color:white;
+ background:radial-gradient(circle at top,#713c79,#25152f 65%,#100d20);
+}
+.stars{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;color:#fff;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.6)}}
+.card{
+ width:min(90%,520px);padding:38px 22px;border-radius:28px;
+ background:#ffffff12;border:1px solid #ffffff35;
+ box-shadow:0 0 60px #f5a4d533;backdrop-filter:blur(12px);
+ position:relative;z-index:2;
+}
+.heart{font-size:48px;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+h1{font-size:clamp(28px,7vw,43px);color:#ffd3e8;line-height:1.3}
+h2{color:#ffc0dc;font-size:26px}
+p{line-height:1.8;color:#f7dfed}
+.countdown{display:flex;justify-content:center;gap:12px;margin:28px 0}
+.unit{background:#ffffff18;padding:15px 10px;border-radius:15px;min-width:65px}
+.unit strong{display:block;font-size:27px;color:#ffd0e6}
+.unit small{font-size:11px;color:#ead0e3}
+button{
+ border:0;border-radius:30px;padding:14px 25px;
+ background:#f5a8ca;color:#38172f;font-weight:bold;
+ font-size:15px;cursor:pointer;margin-top:12px;
+}
+#letter{display:none;margin-top:22px;padding:15px;
+ background:#ffffff12;border-radius:15px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="card">
+ <div class="heart">❤️</div>
+ <h1>HAPPY BIRTHDAY<br>SHRUTHI!</h1>
+ <h2>More 182 Days To Go...</h2>
+ <p>A little countdown to your beautiful day ✨</p>
+
+ <div class="countdown">
+  <div class="unit"><strong id="days">000</strong><small>DAYS</small></div>
+  <div class="unit"><strong id="hours">00</strong><small>HOURS</small></div>
+  <div class="unit"><strong id="minutes">00</strong><small>MINUTES</small></div>
+  <div class="unit"><strong id="seconds">00</strong><small>SECONDS</small></div>
+ </div>
+
+ <p>🌸 June 11, 2027 🌸</p>
+ <button onclick="reveal()">Open Your Little Surprise 💌</button>
+
+ <div id="letter">
+  <h2>A Little Message For You ❤️</h2>
+  You have to reach what i thought and you have to make every one proud and keep that smile on your face in every moment...may be iam not permanent but i wish strongly this lines and words should exits permanently..
+  <hr/>
+  Personal Note: kopam tagginchukovee gayyali🤌🤌
+  <hr/>
+  <strong>With warm wishes ❤️</strong>
+ </div>
+</div>
+
+<script>
+const target = new Date(2027,5,11,0,0,0).getTime();
+
+function update(){
+ const diff=Math.max(0,target-Date.now());
+ document.getElementById('days').textContent=
+  Math.floor(diff/86400000);
+ document.getElementById('hours').textContent=
+  String(Math.floor(diff/3600000)%24).padStart(2,'0');
+ document.getElementById('minutes').textContent=
+  String(Math.floor(diff/60000)%60).padStart(2,'0');
+ document.getElementById('seconds').textContent=
+  String(Math.floor(diff/1000)%60).padStart(2,'0');
+}
+update();
+setInterval(update,1000);
+
+function reveal(){
+ document.getElementById('letter').style.display='block';
+}
+
+for(let i=0;i<65;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.fontSize=(8+Math.random()*12)+'px';
+ s.style.animationDelay=Math.random()*2+'s';
+ document.getElementById('stars').appendChild(s);
+}
+</script>
+</body>
+</html>
